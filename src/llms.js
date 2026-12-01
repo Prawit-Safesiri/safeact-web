@@ -2,6 +2,7 @@
 // สร้างตอน build (scripts/prerender.mjs) จากไฟล์ข้อมูลชุดเดียวกับหน้าเว็บ → ตัวเลข ราคา และลิงก์ตรงกับเว็บเสมอ
 // ⚠ ห้ามพิมพ์ตัวเลขหรือข้อความตายตัวที่นี่ ให้แก้ที่ไฟล์ข้อมูลใน src/data/
 import { SITE_URL, APP_URL, COMPANY, AI_DISCLAIMER, fullAddress } from './data/company.js';
+import { ISO9001 } from './data/certs.js';
 import { PLANS, baht, withVat, APP_PLAN, WEB_ONLY_PLANS } from './data/plans.js';
 import { SERVICE, FEATURES, LAW_LIBRARY } from './data/service.js';
 import { FAQ_GENERAL, FAQ_BILLING, FAQ_LAWS } from './data/faq.js';
@@ -18,6 +19,7 @@ const title = (path) => ROUTES[path].title.replace(/\s*\|\s*SafeAct$/, '');
 const facts = () => [
   `- ผู้ให้บริการ: ${COMPANY.nameTh} (${COMPANY.nameEn}) เลขทะเบียนนิติบุคคล/เลขประจำตัวผู้เสียภาษี ${COMPANY.taxId} จดทะเบียนเมื่อ ${COMPANY.registeredOnTh}`,
   `- ที่อยู่: ${fullAddress()}`,
+  `- มาตรฐาน: ${ISO9001.system}ของบริษัทได้รับการรับรอง ${ISO9001.standard} (ใบรับรองเลขที่ ${ISO9001.certNo} ออกโดย ${ISO9001.body} เมื่อ ${ISO9001.issued.th}) ${SITE_URL}${ISO9001.pdf}`,
   `- ติดต่อ: โทร ${COMPANY.phone.replace(/ /g, ' ')} · อีเมล ${COMPANY.email} · LINE ${COMPANY.line.url} · เวลาทำการ ${COMPANY.hours}`,
   `- กลุ่มผู้ใช้หลัก: ${SERVICE.audience} ทุกระดับ ผู้รับผิดชอบงานอาชีวอนามัยและสิ่งแวดล้อม ฝ่ายบุคคล SME โรงงาน และองค์กรหลายสาขา (บริการจำหน่ายให้นิติบุคคลและหน่วยงานเท่านั้น)`,
   `- คลังกฎหมาย: ${lawCount} ฉบับ (ข้อมูล ณ ${LAW_LIBRARY.asOfTh}) จัดเป็น ${CATEGORIES.length} หมวด พร้อมแหล่งอ้างอิงและวันมีผลใช้บังคับ แจ้งกฎหมายใหม่ประจำเดือน`,

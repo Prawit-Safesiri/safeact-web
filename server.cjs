@@ -10,7 +10,7 @@
 // และ /api/laws.json = ตัวเลขกฎหมายล่าสุด · /api/laws-year.json = รายชื่อกฎหมายรายเดือน · /api/plans.json = แผนบริการล่าสุด จากระบบสมาชิก (ดูด้านล่าง)
 const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'dist'), PORT=Number(process.env.PORT)||8125;
-const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.webmanifest':'application/manifest+json','.webp':'image/webp','.mp4':'video/mp4','.ico':'image/x-icon','.woff2':'font/woff2'};
+const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.webmanifest':'application/manifest+json','.webp':'image/webp','.mp4':'video/mp4','.ico':'image/x-icon','.woff2':'font/woff2','.pdf':'application/pdf'};
 
 const read=(f)=>{try{return fs.readFileSync(path.join(ROOT,f),'utf8');}catch{return '';}};
 // โดเมนหลัก: อ่านจาก robots.txt ที่ build สร้างจาก SITE_URL (src/data/company.js) — ไม่เขียนโดเมนซ้ำที่นี่

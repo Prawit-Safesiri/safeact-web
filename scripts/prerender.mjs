@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { TH_MONTHS, TH_MONTHS_SHORT } from '../src/data/law-rules.js';
+import { ISO9001 } from '../src/data/certs.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -156,6 +157,14 @@ for (const c of CATEGORIES.filter((x) => x.cover)) {
     if (rows !== y.total) fail(`หน้า ${yearPath(be)}: มีรายการ ${rows} แถว แต่ข้อมูลมี ${y.total} ฉบับ`);
     if (/มีผลใช้บังคับ\s*\d|summary|full_text/i.test(html.replace(/วันมีผลใช้บังคับ/g, ''))) fail(`หน้า ${yearPath(be)}: พบข้อมูลที่เป็นสิทธิ์สมาชิก (วันมีผล/สรุป/ลิงก์ฉบับเต็ม)`);
   }
+}
+
+// ใบรับรอง ISO 9001:2015 (src/data/certs.js) — PDF และภาพต้องอยู่ครบ · หน้าแรกและหน้าเกี่ยวกับเรามีเลขใบรับรอง
+// เลยกำหนดตรวจติดตามประจำปี → เตือน (ไม่ล้ม build เพราะ npm start ต้อง build ก่อนเปิดเว็บ) ให้ขอใบฉบับใหม่จากเจ้าของ
+{
+  for (const f of [ISO9001.pdf, ...ISO9001.img.widths.map(ISO9001.img.src)]) if (!fs.existsSync(path.join(dist, f))) fail(`ไม่มีไฟล์ใบรับรอง ${f} ใน public/`);
+  for (const u of ['/', '/about/']) if (!render(u).includes(ISO9001.certNo)) fail(`หน้า ${u}: ไม่พบใบรับรอง ${ISO9001.standard}`);
+  if (Date.now() > Date.parse(`${ISO9001.surveillance.iso}T23:59:59+07:00`)) console.warn(`⚠ ใบรับรอง ${ISO9001.standard} ถึงกำหนดตรวจติดตามประจำปี (${ISO9001.surveillance.th}) แล้ว — ขอใบรับรองฉบับใหม่จากเจ้าของ แล้วแก้ src/data/certs.js`);
 }
 
 // ── ตรวจผลลัพธ์ทั้งโฟลเดอร์ ──
