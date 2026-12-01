@@ -20,6 +20,15 @@ export const thMonth = (ym) => {
 // วันที่รูปแบบ YYYY-MM-DD เทียบกันแบบข้อความได้ตรง
 export const maxIso = (...d) => d.filter(Boolean).sort().at(-1);
 
+// หน้า "กฎหมายใหม่ประจำเดือน" รายปี (/law-updates/2569/ …) — เจ้าของสั่ง 1 ธ.ค. 2569 เริ่มที่ปี 2569
+// มีหน้าละปี ตั้งแต่ปีนี้จนถึงปีของวันที่ซิงก์ (ขึ้นปีใหม่แล้วซิงก์ → มีหน้าปีใหม่เอง)
+export const YEARS_FROM_BE = 2569;
+export const yearPages = (syncedIso) => {
+  const to = Number(syncedIso.slice(0, 4)) + 543;
+  return Array.from({ length: Math.max(0, to - YEARS_FROM_BE + 1) }, (_, i) => YEARS_FROM_BE + i);
+};
+export const yearPath = (be) => `/law-updates/${be}/`;
+
 // เดือน "ล่าสุด" = เดือนใหม่สุดที่มีกฎหมายแล้ว — ต้นเดือนที่ยังไม่มีฉบับใหม่ การ์ดล่าสุดยังแสดงเดือนก่อน (ไม่หายไป)
 // แล้วเลื่อนเป็นเดือนใหม่เองเมื่อมีฉบับแรก · ใช้ทั้งหน้าเว็บ (laws.js) และตอนเลือกเดือนที่เก็บตัวอย่างรายการ (laws-source.mjs)
 export const latestIndex = (months) => {

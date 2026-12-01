@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter, MemoryRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { ROUTES, normPath } from './seo.js';
+import { loadYearsSnapshot } from './data/law-years.js';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
@@ -26,5 +27,11 @@ const app = (
 // กรณีอื่น เช่น โฮสต์ fallback ไป index.html → render ใหม่ทั้งหมด เพื่อไม่ให้ hydration mismatch
 const ssr = root.dataset.ssr;
 const here = normPath(location.pathname);
-if (ssr && (ssr === here || ssr === '/404/')) hydrateRoot(root, app);
-else { root.textContent = ''; createRoot(root).render(app); }
+const start = () => {
+  if (ssr && (ssr === here || ssr === '/404/')) hydrateRoot(root, app);
+  else { root.textContent = ''; createRoot(root).render(app); }
+};
+// หน้ากฎหมายใหม่รายปี (/law-updates/2569/): รายชื่อทั้งปีเป็นไฟล์แยก ต้องโหลดเสร็จก่อน hydrate ให้ HTML ตรงกับที่ prerender ไว้
+// (โหลดไม่สำเร็จ → เริ่มต่อ หน้าแสดง "กำลังโหลด" แล้วลองใหม่เอง)
+if (/^\/law-updates\/\d{4}\/$/.test(here)) loadYearsSnapshot().then(start, start);
+else start();

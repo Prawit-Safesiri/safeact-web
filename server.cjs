@@ -7,7 +7,7 @@
 //   • ส่งต่อ URL ของเว็บเดิมตาม dist/_redirects (มาจาก public/_redirects)
 //   • URL ที่ไม่มีอยู่ตอบสถานะ 404 ด้วย 404.html
 //   • แคช: /build/* ถาวร (ชื่อไฟล์มี hash) · /assets/* 30 วัน · HTML ตรวจกับเซิร์ฟเวอร์ทุกครั้ง
-// และ /api/laws.json = ตัวเลขกฎหมายล่าสุด · /api/plans.json = แผนบริการล่าสุด จากระบบสมาชิก (ดูด้านล่าง)
+// และ /api/laws.json = ตัวเลขกฎหมายล่าสุด · /api/laws-year.json = รายชื่อกฎหมายรายเดือน · /api/plans.json = แผนบริการล่าสุด จากระบบสมาชิก (ดูด้านล่าง)
 const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'dist'), PORT=Number(process.env.PORT)||8125;
 const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.webmanifest':'application/manifest+json','.webp':'image/webp','.mp4':'video/mp4','.ico':'image/x-icon','.woff2':'font/woff2'};
@@ -66,6 +66,11 @@ const LAWS_EVERY = 30 * 60 * 1000;
 const LAWS = feed('laws', () => import('./scripts/laws-source.mjs').then((m) => m.liveLaws(__dirname))
   .then(({ data, fetched, warnings }) => ({ data, warnings, note: `ข้อมูล ณ ${data.syncedIso} · ${data.total} ฉบับ${fetched ? ` · ภาพหน้าปกใหม่ ${fetched} ไฟล์` : ''}` })));
 
+// /api/laws-year.json — รายชื่อกฎหมายรายเดือนทั้งปี ของหน้า /law-updates/2569/ … (เจ้าของสั่ง 1 ธ.ค. 2569)
+// ดึงทุก 30 นาทีพร้อมข้อมูลกฎหมาย → รายชื่อของเดือนปัจจุบันเพิ่มเองเมื่อทีมงานเพิ่มฉบับใหม่ในระบบสมาชิก (ไม่มีสรุป วันมีผล หรือลิงก์ฉบับเต็ม)
+const YEARS = feed('laws-year', () => import('./scripts/laws-source.mjs').then((m) => m.liveLawYears(__dirname))
+  .then(({ data, warnings }) => ({ data, warnings, note: `รายชื่อรายเดือน ณ ${data.syncedIso} · ${data.years.map((y) => `ปี ${y.be} ${y.months.reduce((s, mo) => s + mo.laws.length, 0)} ฉบับ`).join(' · ')}` })), { quiet: true });
+
 // /api/plans.json — 26 พ.ย. 2569 เจ้าของ: รายการฟีเจอร์ของแผนต้องตรงกับระบบสมาชิก และเปลี่ยนตามเองเมื่อการตั้งค่าเปลี่ยน
 // การ์ดแผน ตารางเปรียบเทียบ คำถามที่พบบ่อย ป้าย App Store และ "มีในแผน …" ดึงไปแทนชุดที่ build ไว้ (src/data/plans-live.js)
 // ดึงทุก 5 นาทีด้วย scripts/plans-source.mjs (ตาราง plans + RPC plan_feature_matrix · คีย์ชุดเดียวกับข้อมูลกฎหมาย) · เบราว์เซอร์แคช 1 นาที
@@ -88,6 +93,7 @@ http.createServer((req,res)=>{
 
   if(p==='/api/laws.json')return serveFeed(LAWS,res,live,300);
   if(p==='/api/plans.json')return serveFeed(PLANS,res,live,60);
+  if(p==='/api/laws-year.json')return serveFeed(YEARS,res,live,300);
 
   const old=REDIRECTS.get(p);
   if(old)return moved(res,old[0],old[1]);
@@ -129,6 +135,8 @@ http.createServer((req,res)=>{
   console.log('serving '+ROOT+' on http://localhost:'+PORT+(SITE?' · โดเมนหลัก '+SITE+' · ส่งต่อ '+REDIRECTS.size+' รายการ':''));
   LAWS.load();
   setInterval(LAWS.load,LAWS_EVERY);
+  YEARS.load();
+  setInterval(YEARS.load,LAWS_EVERY);
   PLANS.load();
   setInterval(PLANS.load,PLANS_EVERY);
 });

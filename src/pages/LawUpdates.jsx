@@ -11,6 +11,7 @@ import { coverSrc } from '../data/laws.js';
 import { useLiveLaws } from '../data/laws-live.js';
 import { STANDARD_GROUPS, STANDARD_COUNT } from '../data/standards.js';
 import { faqLaws } from '../data/faq.js';
+import { yearPages, yearPath } from '../data/law-rules.js';
 
 // หน้าอัปเดตกฎหมาย — ข้อมูลชุดเดียวกับหน้า "อัปเดตกฎหมาย" ในระบบสมาชิก
 // ตัวเลขเริ่มจากชุดที่ build ไว้ (src/data/laws.json) แล้วเปลี่ยนเป็นชุดล่าสุดจากเซิร์ฟเวอร์ (useLiveLaws)
@@ -162,6 +163,10 @@ export default function LawUpdates() {
             </li>
           </ul>
           <MonthlyChart laws={laws} />
+          {/* 1 ธ.ค. 2569 เจ้าของ: หน้ากฎหมายใหม่ประจำเดือนรายปี (รายชื่อดูฟรี) */}
+          <p className="lu-yearlink">
+            <Link className="more" to={yearPath(yearPages(LAWS.syncedIso).at(-1))}>ดูรายชื่อกฎหมายใหม่ทุกเดือน ปี {yearPages(LAWS.syncedIso).at(-1)}</Link>
+          </p>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { checkoutLink } from '../data/company.js';
+import { yearPath } from '../data/law-rules.js';
 import { IconLock } from './Icons.jsx';
 
 // หน้าต่าง "ตัวอย่างรายการกฎหมายประจำเดือน" (หน้า /law-updates/ · เปิดจากการ์ดเดือนล่าสุด)
@@ -72,6 +73,10 @@ export default function MonthSample({ month, syncedTh, summary }) {
               <p className="cta-row">
                 <a className="btn" href={checkoutLink('free')}>ทดลองใช้ฟรี 30 วัน</a>{' '}
                 <Link className="more" to="/pricing/" onClick={close}>ดูแผนและราคา</Link>
+              </p>
+              {/* รายชื่อครบทุกฉบับของเดือนนี้ดูฟรีที่หน้ารายปี (/law-updates/2569/#m11) */}
+              <p className="lmd__all">
+                <Link className="more" to={`${yearPath(month.yearBe)}#m${Number(month.ym.slice(5))}`} reloadDocument>ดูรายชื่อทั้ง {n(month.total)} ฉบับของ{month.long}</Link>
               </p>
               <p className="lmd__note">
                 ตัวอย่าง {month.sample.length} จาก {n(month.total)} ฉบับ เรียงตามวันที่เพิ่มเข้าคลังล่าสุด · ข้อมูล ณ {syncedTh}

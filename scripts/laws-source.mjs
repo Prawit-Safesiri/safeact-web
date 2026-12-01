@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { cleanTitle, shortDesc, latestIndex } from '../src/data/law-rules.js';
+import { cleanTitle, shortDesc, latestIndex, yearPages } from '../src/data/law-rules.js';
 
 // ── คีย์ ──
 function readEnvFile(file) {
@@ -146,6 +146,78 @@ export async function fetchLaws({ url, key }, { strict = false } = {}) {
     dropped,
     warnings,
   };
+}
+
+// ── รายชื่อกฎหมายรายเดือนทั้งปี (หน้า /law-updates/2569/ … · เจ้าของสั่ง 1 ธ.ค. 2569) ──
+// ทุกเดือนตั้งแต่ ม.ค. ของปีแรก (YEARS_FROM_BE) ถึงเดือนปัจจุบัน (เวลาไทย) ด้วย RPC laws_in_month() ตัวเดียวกับหน้า "อัปเดตกฎหมาย" ของแอป
+// ลำดับในเดือน = ลำดับของแอป (เพิ่มเข้าคลังล่าสุดก่อน) · จำนวนต่อเดือนต้องเท่ากับ law_month_counts()
+// เก็บเฉพาะสิ่งที่แสดงฟรีบนเว็บ: ชื่อ หน่วยงาน วันประกาศ ประเภทการเปลี่ยนแปลง และชื่อหมวด
+// ⚠ ไม่เก็บเนื้อหาสรุป วันมีผล และลิงก์ฉบับเต็ม (เป็นสิทธิ์ของสมาชิก) — เก็บแค่ว่า "ไม่มี" สรุป/ฉบับเต็ม เพื่อไม่อ้างว่ามีเมื่อไม่มีจริง
+// คืน { data: { syncedIso, years: [{ be, months: [{ ym, laws: [...] }] }] }, warnings }
+const thDay = (t) => t?.replace(/^0(\d)(?=\s)/, '$1') ?? null;   // "09 พ.ย. 2569" → "9 พ.ย. 2569"
+export async function fetchLawYears({ url, key }, { strict = false } = {}) {
+  const headers = { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+  const call = async (p, init = {}) => {
+    const res = await fetch(`${url}/rest/v1/${p}`, { ...init, headers: { ...headers, ...init.headers }, signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`${p.split('?')[0]} → HTTP ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
+    return res.json();
+  };
+  const warnings = [];
+  const syncedIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
+  const [cy, cm] = syncedIso.split('-').map(Number);
+  const [monthsRaw, categoriesRaw] = await Promise.all([
+    call('rpc/law_month_counts', { method: 'POST', body: '{}' }),
+    call('law_categories?select=slug,title,doc_type'),
+  ]);
+  if (!Array.isArray(monthsRaw) || !Array.isArray(categoriesRaw)) throw new Error('law_month_counts / law_categories: ผลไม่ใช่รายการ');
+  const counts = new Map(monthsRaw.map((r) => [`${Number(r.year_be) - 543}-${pad(r.month)}`, r]));
+  // ชื่อหมวดตาม branch_slug — เฉพาะหมวดกฎหมาย (doc_type = กฎหมาย หรือว่าง) เหมือนหน้าหมวดของแอป
+  const catTitle = new Map(categoriesRaw.filter((c) => (c.doc_type ?? 'กฎหมาย') === 'กฎหมาย' && c.title).map((c) => [c.slug, cleanTitle(c.title)]));
+
+  const jobs = [];
+  for (const be of yearPages(syncedIso)) {
+    const last = be - 543 === cy ? cm : 12;
+    for (let m = 1; m <= last; m += 1) jobs.push({ be, m, ym: `${be - 543}-${pad(m)}` });
+  }
+  const lists = new Map();
+  const queue = [...jobs];
+  const worker = async () => {
+    for (let j = queue.shift(); j; j = queue.shift()) {
+      const rows = await call('rpc/laws_in_month', { method: 'POST', body: JSON.stringify({ p_year_be: j.be, p_month: j.m }) });
+      if (!Array.isArray(rows)) throw new Error(`laws_in_month ${j.ym}: ผลไม่ใช่รายการ`);
+      const want = counts.get(j.ym)?.total ?? 0;
+      if (rows.length !== want) {
+        const msg = `laws_in_month ${j.ym}: ได้ ${rows.length} แถว แต่ law_month_counts = ${want}`;
+        if (strict) throw new Error(msg);
+        warnings.push(msg);
+      }
+      lists.set(j.ym, rows.map((r) => {
+        const title = dash(r.title);
+        if (!title) throw new Error(`laws_in_month ${j.ym}: พบฉบับที่ไม่มีชื่อ`);
+        return Object.fromEntries(Object.entries({
+          title,
+          ministry: dash(r.ministry),
+          announce: thDay(dash(r.announce_date)),
+          kind: kindOf(r.status),
+          cat: catTitle.get(r.branch_slug) ?? null,
+          noSummary: dash(r.summary) ? null : true,
+          noPdf: dash(r.full_text_url) ? null : true,
+        }).filter(([, v]) => v !== null));
+      }));
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));   // ครั้งละ 4 เดือน
+
+  const years = yearPages(syncedIso).map((be) => ({
+    be,
+    months: jobs.filter((j) => j.be === be).map((j) => ({ ym: j.ym, laws: lists.get(j.ym) })),
+  }));
+  return { data: { syncedIso, years }, warnings };
+}
+
+// ── สำหรับ server.cjs ── /api/laws-year.json
+export async function liveLawYears(root) {
+  return fetchLawYears(readKey(root));
 }
 
 // ── ภาพหน้าปกหมวด ──

@@ -12,7 +12,7 @@ import { PLANS, baht, fromPrice, APP_PLAN } from './data/plans.js';
 import { SERVICE, FEATURES, LAW_CATEGORIES } from './data/service.js';
 import { FAQ_GENERAL, FAQ_BILLING, FAQ_LAWS, faqJsonLd } from './data/faq.js';
 import { LAWS, CATEGORIES } from './data/laws.js';
-import { maxIso } from './data/law-rules.js';
+import { maxIso, yearPages, yearPath } from './data/law-rules.js';
 
 // ภาพตัวแทนเว็บเมื่อแชร์ลิงก์ (LINE, Facebook ฯลฯ) = โลโก้ไอคอนแอปอยู่กลางภาพ
 // LINE ครอปเป็นสี่เหลี่ยมจัตุรัสตรงกลาง จึงต้องไม่มีข้อความหรือภาพอื่นด้านข้าง · เปลี่ยนภาพเมื่อใดให้เปลี่ยนชื่อไฟล์ด้วย (แคช 30 วัน)
@@ -227,6 +227,25 @@ const crumbs = (path, name) => ({
   ],
 });
 
+// หน้ากฎหมายใหม่ประจำเดือนรายปี (/law-updates/2569/ … · เจ้าของสั่ง 1 ธ.ค. 2569) — หน้าละปี ตั้งแต่ 2569 ถึงปีที่ซิงก์ข้อมูล
+// ภาพแชร์ของหน้านี้แยกจากภาพโลโก้ (ใช้เป็นหน้าปลายทางโฆษณา/แชร์ Facebook) · ข้อความสำคัญอยู่กลางภาพ เพราะ LINE ครอปเป็นสี่เหลี่ยมจัตุรัสตรงกลาง
+// ภาพไม่มีปีและตัวเลข (ใช้ได้ทุกปีไม่ต้องทำใหม่) · เปลี่ยนภาพเมื่อใดให้เปลี่ยนชื่อไฟล์ด้วย (แคช 30 วัน)
+const OG_LAW_YEAR = {
+  url: `${SITE_URL}/assets/og-law-monthly.png`,
+  width: 1200,
+  height: 630,
+  alt: 'กฎหมายความปลอดภัยใหม่ประจำเดือน ดูรายชื่อฟรี — SafeAct',
+};
+const yearRoutes = () => Object.fromEntries(yearPages(LAWS.syncedIso).map((be) => [yearPath(be), {
+  title: `กฎหมายความปลอดภัยใหม่ประจำเดือน ปี ${be} | SafeAct`,
+  description: `รายชื่อกฎหมาย ประกาศ และมาตรฐานที่เกี่ยวกับงานความปลอดภัย ที่ประกาศใหม่ในแต่ละเดือนของปี ${be} จากคลัง SafeAct ดูรายชื่อได้ฟรี อ่านสรุปและฉบับเต็มในระบบสมาชิก`,
+  lastmod: withLaws('2026-12-01'),
+  crumb: `กฎหมายใหม่ประจำเดือน ปี ${be}`,
+  og: OG_LAW_YEAR,
+  page: { type: 'CollectionPage', about: ID.service },
+  nodes: () => [service()],
+}]));
+
 // title ≤ 60 ตัวอักษร · description 70–160 ตัวอักษร · ทุกหน้าไม่ซ้ำกัน
 // lastmod: เปลี่ยนเฉพาะเมื่อเนื้อหา ลิงก์ หรือ structured data ของหน้านั้นเปลี่ยนจริง (Google ใช้ค่านี้ต่อเมื่อเชื่อถือได้)
 // crumb: ชื่อในเส้นทางหน้า (ฟุตเตอร์ + BreadcrumbList)
@@ -262,6 +281,7 @@ export const ROUTES = {
     page: { type: 'CollectionPage', about: ID.service, mainEntity: ID.lawCats },
     nodes: () => [service(), lawCategoryList(), faqJsonLd(FAQ_LAWS, `${SITE_URL}/law-updates/#faq`)],
   },
+  ...yearRoutes(),
   '/pricing/': {
     title: `แผนและราคา — เริ่ม ${baht(fromPrice())}/ปี ทดลองฟรี 30 วัน | SafeAct`,
     description: 'เปรียบเทียบแผน SafeAct: Free ทดลอง 30 วัน, Basic, Business และ Enterprise ชำระแบบรายปี ราคายังไม่รวม VAT 7% คืนเงินได้ภายใน 7 วัน',
@@ -352,7 +372,7 @@ export function headModel(path) {
     description: m.description,
     robots: m.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large',
     canonical: ROUTES[k] ? `${SITE_URL}${k}` : null,
-    image: OG_IMAGE,
+    image: m.og || OG_IMAGE,
     crumb: m.crumb || null,
     jsonLd: jsonLdFor(k),
   };

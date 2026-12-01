@@ -8,7 +8,7 @@ import { TH_MONTHS, TH_MONTHS_SHORT } from '../src/data/law-rules.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const { render, ROUTES, headTags, SITE_URL, APP_URL, PLANS, baht, llmsTxt, LAWS, CATEGORIES, coverSrc, LAW_MOTION, motionCategory } =
+const { render, ROUTES, headTags, SITE_URL, APP_URL, PLANS, baht, llmsTxt, LAWS, CATEGORIES, coverSrc, LAW_MOTION, motionCategory, YEARS, yearPages, yearPath } =
   await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const fail = (msg) => { throw new Error(`[prerender] ${msg}`); };
@@ -142,6 +142,20 @@ for (const c of CATEGORIES.filter((x) => x.cover)) {
   if (/ข้อ\s*[0-9๐-๙]/.test(text)) bad.push('ข้อ n');
   const nums = [...new Set(text.match(/[0-9๐-๙]+/g) || [])].filter((d) => !['1', '2', '3', '9', '41', '30', '01'].includes(d));
   if (bad.length || nums.length) fail(`ภาพจำลองหน้า /law-updates/ มีข้อความที่ไม่ควรมี: ${[...bad, ...nums].join(', ')}`);
+}
+
+// หน้ากฎหมายใหม่ประจำเดือนรายปี (/law-updates/2569/ · src/data/laws-year.json จาก npm run sync:laws)
+// ทุกปีที่มีหน้าต้องมีรายชื่อ · HTML มีทุกฉบับ (ค้นหาเจอ) · ไม่มีวันมีผลหรือข้อความสรุปหลุดขึ้นเว็บ
+{
+  if (YEARS.syncedIso !== LAWS.syncedIso) console.warn(`⚠ laws-year.json (${YEARS.syncedIso}) กับ laws.json (${LAWS.syncedIso}) ซิงก์คนละวัน — รัน npm run sync:laws ใหม่`);
+  for (const be of yearPages(LAWS.syncedIso)) {
+    const y = YEARS.years.find((x) => x.be === be);
+    if (!y) fail(`ไม่มีรายชื่อกฎหมายปี ${be} ใน src/data/laws-year.json — รัน npm run sync:laws`);
+    const html = render(yearPath(be));
+    const rows = (html.match(/class="lyr"/g) || []).length;
+    if (rows !== y.total) fail(`หน้า ${yearPath(be)}: มีรายการ ${rows} แถว แต่ข้อมูลมี ${y.total} ฉบับ`);
+    if (/มีผลใช้บังคับ\s*\d|summary|full_text/i.test(html.replace(/วันมีผลใช้บังคับ/g, ''))) fail(`หน้า ${yearPath(be)}: พบข้อมูลที่เป็นสิทธิ์สมาชิก (วันมีผล/สรุป/ลิงก์ฉบับเต็ม)`);
+  }
 }
 
 // ── ตรวจผลลัพธ์ทั้งโฟลเดอร์ ──

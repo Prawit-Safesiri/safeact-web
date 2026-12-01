@@ -10,6 +10,10 @@ import CookieConsent from './CookieConsent.jsx';
 import { openConsent } from '../consent.js';
 import { initStaggered } from '../staggered.js';
 import { markLoadedImages } from '../imgfade.js';
+import { LAWS } from '../data/laws.js';
+import { yearPages, yearPath } from '../data/law-rules.js';
+
+const YEAR_PAGES = yearPages(LAWS.syncedIso);   // หน้ากฎหมายใหม่ประจำเดือนรายปี (/law-updates/2569/ …)
 
 const NAV = [
   ['/features/', 'ฟีเจอร์'],
@@ -127,6 +131,7 @@ function Footer({ pathname }) {
             <ul>
               <li><Link to="/features/">ฟีเจอร์ทั้งหมด</Link></li>
               <li><Link to="/law-updates/">อัปเดตกฎหมายความปลอดภัย</Link></li>
+              {YEAR_PAGES.map((be) => <li key={be}><Link to={yearPath(be)}>กฎหมายใหม่ประจำเดือน ปี {be}</Link></li>)}
               <li><Link to="/features/#action-plan">Action Plan รายปี</Link></li>
               <li><Link to="/features/#hearing">โปรแกรมอนุรักษ์การได้ยิน</Link></li>
               <li><Link to="/features/#workflow">ระบบบริหารงานความปลอดภัย</Link></li>
