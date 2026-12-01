@@ -1,4 +1,5 @@
 // ซิงก์ข้อมูลกฎหมายจากระบบสมาชิก (Supabase ของ member.safeact.com) → src/data/laws.json + ภาพหน้าปกหมวด public/assets/laws/
+//   + src/data/laws-year.json (รายชื่อกฎหมายรายเดือนทั้งปี ของหน้า /law-updates/2569/ … · โหลดแยกเฉพาะหน้านั้น ไม่รวมในไฟล์หลักของเว็บ)
 // ใช้: npm run sync:laws            (เขียนไฟล์)
 //      npm run sync:laws -- --dry-run   (ดูผลอย่างเดียว ไม่เขียน ไม่ดาวน์โหลดภาพ)
 //      npm run sync:laws -- --force     (ยอมเขียนแม้ตัวเลขลดลงผิดปกติ)
@@ -11,10 +12,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { groupOf, byCount, thDate } from '../src/data/law-rules.js';
-import { readKey, fetchLaws, saveCovers, coverFile, COVER_SIZES } from './laws-source.mjs';
+import { readKey, fetchLaws, fetchLawYears, saveCovers, coverFile, COVER_SIZES } from './laws-source.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'src/data/laws.json');
+const OUT_YEARS = path.join(root, 'src/data/laws-year.json');
 const COVER_DIR = path.join(root, 'public/assets/laws');   // สคริปต์นี้ดูแลโฟลเดอร์นี้เองทั้งหมด (ลบภาพที่ไม่ใช้แล้ว)
 const DRY = process.argv.includes('--dry-run');
 const FORCE = process.argv.includes('--force');
@@ -22,9 +24,11 @@ const die = (msg) => { console.error(`[sync-laws] ${msg}`); process.exit(1); };
 
 let key;
 let got;
+let yearsGot;
 try {
   key = readKey(root);
   got = await fetchLaws(key, { strict: true });
+  yearsGot = await fetchLawYears(key, { strict: true });
 } catch (e) { die(e.message); }
 const { data, covers, dropped, warnings } = got;
 const { syncedIso, total, months, samples, categories } = data;
@@ -66,9 +70,21 @@ if (prev) {
   const changed = months.filter((r) => { const o = prev.months.find((x) => x.ym === r.ym); return o && o.total !== r.total; });
   if (changed.length) console.log(`เดือนที่ตัวเลขเปลี่ยน: ${changed.map((r) => `${r.ym} ${prev.months.find((x) => x.ym === r.ym).total}→${r.total}`).join(', ')}`);
 }
+// รายชื่อรายเดือนทั้งปี (หน้า /law-updates/2569/ …) — จำนวนต่อเดือนต้องตรงกับตัวเลขรายเดือนชุดเดียวกัน
+for (const w of yearsGot.warnings) console.warn(`[sync-laws] ${w}`);
+for (const y of yearsGot.data.years) {
+  for (const mo of y.months) {
+    const c = months.find((r) => r.ym === mo.ym);
+    if (c && c.total !== mo.laws.length) die(`รายชื่อ ${mo.ym} มี ${mo.laws.length} ฉบับ แต่ตัวเลขรายเดือน = ${c.total}`);
+  }
+  console.log(`รายชื่อรายเดือนปี ${y.be}: ${y.months.reduce((s, m) => s + m.laws.length, 0)} ฉบับ (${y.months.map((m) => `${m.ym.slice(5)}:${m.laws.length}`).join(' ')})`);
+}
 for (const [ym, rows] of Object.entries(samples)) console.log(`ตัวอย่างรายการ ${ym}: ${rows.length} ฉบับ\n${rows.map((r) => `  · ${r.title.slice(0, 70)}`).join('\n')}`);
 
 if (DRY) { console.log('--dry-run: ไม่ได้เขียนไฟล์'); process.exit(0); }
 for (const f of stale) fs.unlinkSync(path.join(COVER_DIR, f));
 fs.writeFileSync(OUT, `${JSON.stringify(data, null, 2)}\n`);
-console.log(`เขียน ${path.relative(root, OUT)} แล้ว — ต่อไป: npm run build แล้ว commit (รวมภาพใน public/assets/laws/)`);
+// รายชื่อรายเดือน: บรรทัดละ 1 ฉบับ (diff อ่านง่าย ไฟล์ไม่ใหญ่เกิน)
+fs.writeFileSync(OUT_YEARS, `{"syncedIso":${JSON.stringify(yearsGot.data.syncedIso)},"years":[\n${yearsGot.data.years.map((y) => `{"be":${y.be},"months":[\n${y.months.map((mo) => `{"ym":${JSON.stringify(mo.ym)},"laws":[${mo.laws.length ? `\n${mo.laws.map((r) => JSON.stringify(r)).join(',\n')}\n` : ''}]}`).join(',\n')}\n]}`).join(',\n')}\n]}\n`);
+JSON.parse(fs.readFileSync(OUT_YEARS, 'utf8'));   // ตรวจว่าเป็น JSON ถูกต้อง
+console.log(`เขียน ${path.relative(root, OUT)} + ${path.relative(root, OUT_YEARS)} แล้ว — ต่อไป: npm run build แล้ว commit (รวมภาพใน public/assets/laws/)`);

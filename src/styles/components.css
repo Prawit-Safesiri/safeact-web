@@ -2077,3 +2077,174 @@
   .rgm__who{margin-left:0}
   .rgm__rowtop{flex-direction:column;gap:6px}
 }
+
+/* ═══════ LAW YEAR — หน้ากฎหมายใหม่ประจำเดือนรายปี (/law-updates/2569/ · src/pages/LawYear.jsx) ═══════
+   ฟรี = รายชื่อ · กดชื่อ → แผ่นรายละเอียด (.lys) ที่ล็อกสรุป/วันมีผล/ฉบับเต็ม แล้วชวนทดลองใช้ฟรี */
+.ly{--lc-new:var(--btn);--lc-amended:#c4501f;--lc-repealed:#4a3aa7}
+.ly-hero{padding-bottom:var(--sec-pad)}
+.ly-title span{display:inline-block}
+.ly-stats{margin-top:80px}
+.ly-stats span{text-wrap:balance}
+.ly-stats span.nw{display:inline;margin:0;white-space:nowrap}
+.ly-loading{text-align:center;color:var(--ink-2)}
+
+/* ทุกเดือนของปี: ไทล์เลือกเดือน */
+.lym{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.lym__t{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px 20px 18px;border-radius:var(--radius-card);background:#fff;color:var(--ink);
+  box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.lym__t:hover{text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.lym__t[aria-current]{box-shadow:inset 0 0 0 2px var(--btn)}
+.lym__t:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.lym__mon{font-size:var(--t-small);line-height:var(--lh-small);font-weight:600;color:var(--ink-2)}
+.lym__t[aria-current] .lym__mon{color:var(--link)}
+.lym__num{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+.lym__num b{font-family:var(--font-display);font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.lym__bar{display:block;height:4px;margin-top:4px;border-radius:2px;background:#e8e8ed;overflow:hidden}
+.lym__bar i{display:block;height:100%;width:calc(var(--w) * 100%);border-radius:inherit;background:var(--btn)}
+.lym__sub{font-size:var(--t-min);line-height:var(--lh-min);color:var(--ink-3)}
+.ly-years{margin-top:32px;text-align:center;font-size:var(--t-body);color:var(--ink-2)}
+.ly-years a{margin-inline-start:12px}
+@media (max-width:1068px){.lym{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:734px){
+  .ly-stats{margin-top:56px}
+  .lym{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .lym__t{gap:4px;padding:14px 12px 12px;border-radius:14px}
+  .lym__num b{font-size:28px}
+  .lym__sub{display:none}
+}
+
+/* รายชื่อกฎหมายของเดือนที่เลือก */
+.lyl__head{scroll-margin-top:calc(var(--ln-h) + 28px)}
+.lyl__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.lyl__kicker{font-family:var(--font-display);font-size:var(--t-h4);line-height:var(--lh-h4);font-weight:600;color:var(--ink-2)}
+.lyl__head .t-h1{margin-top:4px}
+.lyl__meta{margin-top:8px;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
+.lyl__meta b{color:var(--ink);font-weight:600}
+.lyl__nav{display:flex;gap:12px;flex:none}
+.lyl__arrow{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg-2);color:var(--ink);cursor:pointer;transition:background .2s var(--ease)}
+.lyl__arrow:hover:not(:disabled){background:#e8e8ed}
+.lyl__arrow:disabled{opacity:.35;cursor:default}
+.lyl__arrow svg{width:20px;height:20px}
+.lyl__hint{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+.lyl__hint svg{width:18px;height:18px;flex:none}
+.lyl__list{list-style:none;margin-top:8px}
+.lyr{border-bottom:1px solid var(--line-soft)}
+.lyr[data-extra]{display:none}
+.lyl__list[data-more] .lyr[data-extra]{display:block}
+.lyr__btn{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;row-gap:6px;width:100%;margin:0;padding:22px 12px;border:0;border-radius:14px;
+  background:none;color:inherit;font-family:inherit;font-size:inherit;text-align:start;cursor:pointer;transition:background .2s var(--ease)}
+.lyr__btn:hover{background:var(--bg-2)}
+.lyr__btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.lyr__btn > span:not(.lyr__go){grid-column:1}
+.lyr__kind{justify-self:start;padding:2px 10px;border-radius:var(--radius-pill);font-size:var(--t-min);line-height:var(--lh-min);font-weight:600;background:#e8f1fc;color:#0058c4}
+.lyr__kind--amended{background:#fdeee6;color:#a8431a}
+.lyr__kind--repealed{background:#efedf8;color:var(--lc-repealed)}
+.lyr__title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:var(--t-body);line-height:var(--lh-body);font-weight:600;color:var(--ink)}
+.lyr__meta{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+.lyr__go{grid-column:2;grid-row:1 / span 3;align-self:center;display:flex;align-items:center;gap:6px;font-size:var(--t-min);line-height:var(--lh-min);color:var(--ink-3);white-space:nowrap}
+.lyr__go::before,.lyr__go::after{content:"";flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.lyr__go::before{width:18px;height:18px;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='10' y='21' width='28' height='21' rx='4'/%3E%3Cpath d='M16 21v-6a8 8 0 0 1 16 0v6M24 29v5'/%3E%3C/svg%3E")}
+.lyr__go::after{width:16px;height:16px;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")}
+.lyr__btn:hover .lyr__go{color:var(--link)}
+.lyl__more{display:block;margin:28px auto 0;min-height:44px;padding:10px 24px;border:1px solid var(--btn);border-radius:var(--radius-pill);background:none;
+  color:var(--btn);font-family:inherit;font-size:var(--t-body);line-height:var(--lh-body);cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.lyl__more:hover{background:var(--btn);color:#fff}
+.lyl__empty{margin-top:28px;padding:40px 24px;border-radius:var(--radius-card);background:var(--bg-2);text-align:center;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
+.lyl__cta{margin-top:56px;padding:48px 40px;border-radius:var(--radius-tile);background:var(--bg-2);text-align:center}
+.lyl__ctaIcon{width:40px;height:40px;color:var(--ink-2)}
+.lyl__cta h3{margin-top:12px;font-family:var(--font-display);font-size:var(--t-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3);font-weight:600;text-wrap:balance}
+.lyl__cta p{max-width:560px;margin:12px auto 0;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2);text-wrap:balance}
+.lyl__cta .cta-row{margin-top:28px}
+.lyl__pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.lyl__pnBtn{display:flex;flex-direction:column;gap:2px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--radius-card);background:#fff;color:var(--ink);
+  font-family:inherit;text-align:start;cursor:pointer;transition:border-color .2s var(--ease)}
+.lyl__pnBtn:hover{border-color:var(--btn)}
+.lyl__pnBtn--next{grid-column:2;align-items:flex-end;text-align:end}
+.lyl__pnBtn small{display:flex;align-items:center;gap:4px;font-size:var(--t-min);line-height:var(--lh-min);color:var(--link)}
+.lyl__pnBtn small svg{width:14px;height:14px}
+.lyl__pnBtn b{font-family:var(--font-display);font-size:var(--t-h4);line-height:var(--lh-h4);font-weight:600}
+.lyl__pnBtn span{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+.lyl__note{margin-top:24px;font-size:var(--t-min);line-height:var(--lh-min);color:var(--ink-3);text-align:center;text-wrap:balance}
+@media (max-width:734px){
+  .lyl__head{align-items:flex-start;flex-direction:column;gap:16px;padding-bottom:20px}
+  /* ปุ่มเดือนก่อน/ถัดไปอยู่ขวาของบรรทัด "กฎหมายใหม่ประจำเดือน" (ตัวเล็กลงให้พอดีจอแคบ) */
+  .ly-list .container{position:relative}
+  .lyl__kicker{font-size:var(--t-body);line-height:36px}
+  .lyl__nav{position:absolute;top:0;right:0;gap:8px}
+  .lyl__arrow{width:36px;height:36px}
+  .lyl__arrow svg{width:18px;height:18px}
+  .lyr__btn{column-gap:12px;padding:18px 4px}
+  .lyr__goT{display:none}
+  .lyl__cta{margin-top:40px;padding:36px 20px;border-radius:var(--radius-card)}
+  .lyl__pn{gap:10px}
+  .lyl__pnBtn{padding:16px}
+}
+
+/* ฟรีบนหน้านี้ / ครบในระบบสมาชิก */
+.lyc{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.lyc__card{display:flex;flex-direction:column;padding:40px;border-radius:var(--radius-tile);background:#fff}
+.lyc__card--pro{box-shadow:inset 0 0 0 2px var(--btn)}
+.lyc__k{font-size:var(--t-small);line-height:var(--lh-small);font-weight:600;color:var(--ink-2)}
+.lyc__card--pro .lyc__k{color:var(--link)}
+.lyc__card h3{margin-top:4px;font-family:var(--font-display);font-size:var(--t-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3);font-weight:600}
+.lyc__card ul{list-style:none;margin:24px 0 0;flex:1}
+.lyc__card li{position:relative;padding:12px 0 12px 32px;border-top:1px solid var(--line-soft);font-size:var(--t-body);line-height:var(--lh-body)}
+.lyc__card li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border:solid var(--ink-3);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.lyc__card--pro li::before{border-color:var(--ok)}
+.lyc__plan{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:var(--radius-pill);background:var(--bg-2);font-size:var(--t-min);line-height:1.7;color:var(--ink-2);white-space:nowrap}
+.lyc__card .btn{margin-top:28px}
+@media (max-width:734px){.lyc{grid-template-columns:1fr;gap:14px}.lyc__card{padding:28px 24px;border-radius:var(--radius-card)}}
+
+/* ติดตาม SafeAct (ท้ายหน้า) */
+.ly-follow{margin-top:56px;padding-top:32px;border-top:1px solid var(--line-soft)}
+.ly-follow p{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+.ly-follow__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.ly-fb{display:inline-flex;align-items:center;min-height:42px;padding:8px 18px;border-radius:8px;background:#0866ff;color:#fff;font-size:var(--t-small);font-weight:600}
+.ly-fb:hover{color:#fff;text-decoration:none;background:#0757d9}
+
+/* แผ่นรายละเอียดกฎหมาย (LawSheet) — จอใหญ่กลางจอ · มือถือเลื่อนขึ้นจากขอบล่าง */
+html:has(.lys[open]){overflow:hidden}
+.lys{width:min(640px,calc(100% - 48px));max-width:none;max-height:min(88vh,880px);margin:auto;padding:0;border:0;border-radius:var(--radius-tile);
+  background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 64px rgba(0,0,0,.24)}
+.lys::backdrop{background:rgba(0,0,0,.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lys[open]{animation:lys-in .34s var(--ease)}
+@keyframes lys-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.lys__box{position:relative;padding:44px 44px 36px}
+.lys__close{position:absolute;top:16px;right:16px;width:36px;height:36px;border:0;border-radius:50%;background:var(--bg-2);cursor:pointer}
+.lys__close::before,.lys__close::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:var(--ink-2);transform:rotate(45deg)}
+.lys__close::after{transform:rotate(-45deg)}
+.lys__top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-right:40px;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+.lys__title{margin-top:14px;font-family:var(--font-display);font-size:24px;line-height:var(--lh-24);letter-spacing:var(--ls-24);font-weight:600}
+.lys__facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:24px;padding:20px 0;border-block:1px solid var(--line-soft)}
+.lys__facts dt{font-size:var(--t-min);line-height:var(--lh-min);color:var(--ink-3)}
+.lys__facts dd{margin-top:2px;font-size:var(--t-small);line-height:var(--lh-small);font-weight:600}
+.lys__locked{margin-top:24px;border-radius:var(--radius-card);background:var(--bg-2);overflow:hidden}
+.lys__sum{position:relative;padding:20px 22px 22px}
+.lys__h{font-size:var(--t-small);line-height:var(--lh-small);font-weight:600}
+.lys__blur{display:grid;gap:11px;margin-top:14px;filter:blur(3px);opacity:.75}
+.lys__blur i{display:block;height:11px;border-radius:6px;background:#c7c7cc}
+.lys__blur i:nth-child(2){width:94%}.lys__blur i:nth-child(3){width:97%}.lys__blur i:nth-child(4){width:88%}.lys__blur i:nth-child(5){width:56%}
+.lys__badge{position:absolute;left:50%;top:58%;display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-pill);background:#fff;
+  box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:var(--t-small);line-height:var(--lh-small);font-weight:600;white-space:nowrap;transform:translate(-50%,-50%)}
+.lys__badge svg{width:18px;height:18px}
+.lys__rows{list-style:none}
+.lys__rows li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;border-top:1px solid rgba(0,0,0,.06);font-size:var(--t-small);line-height:var(--lh-small)}
+.lys__rows em{display:flex;align-items:center;gap:4px;flex:none;font-style:normal;font-size:var(--t-min);line-height:var(--lh-min);color:var(--ink-2)}
+.lys__rows svg{width:16px;height:16px}
+.lys__cta{margin-top:28px;text-align:center}
+.lys__cta p{margin-top:16px}
+@media (max-width:734px){
+  .lys{width:100%;max-height:92vh;margin:auto 0 0;border-radius:20px 20px 0 0}
+  .lys[open]{animation:lys-up .36s cubic-bezier(.2,.8,.2,1)}
+  @keyframes lys-up{from{transform:translateY(100%)}}
+  .lys__box{padding:36px 20px calc(24px + env(safe-area-inset-bottom))}
+  .lys__box::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:#d2d2d7}
+  .lys__title{font-size:21px;line-height:var(--lh-21);letter-spacing:var(--ls-21)}
+  .lys__facts{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.lys[open]{animation:none}}
+
+/* ลิงก์ไปหน้ารายปีจากหน้า /law-updates/ */
+.lu-yearlink{margin-top:28px;text-align:center;font-size:var(--t-body);line-height:var(--lh-body)}
+.lmd__all{margin-top:14px}
+.lmd__all .more{color:var(--link)}

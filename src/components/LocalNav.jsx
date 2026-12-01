@@ -9,7 +9,7 @@ export default function LocalNav() {
       <div className="container ln__inner">
         <Link className="ln__title" to="/" reloadDocument><img className="ln__mark" src="/assets/safeact-mark.svg" alt="SafeAct หน้าแรก" width="832" height="928" /></Link>
         <div className="ln__right">
-          <NavLink className="ln__link" to="/law-updates/" end caseSensitive>อัปเดตกฎหมาย</NavLink>
+          <NavLink className="ln__link" to="/law-updates/" caseSensitive>อัปเดตกฎหมาย</NavLink>
           <a className="btn btn--sm" href={checkoutLink('free')}>ทดลองใช้ฟรี</a>
         </div>
       </div>

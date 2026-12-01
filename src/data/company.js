@@ -52,6 +52,7 @@ export const COMPANY = {
 
   // ── ข้อมูลที่เจ้าของต้องให้ (เว้นว่าง = ไม่แสดงบนเว็บและไม่ส่งออกใน JSON-LD) ──
   sameAs: ['https://line.me/R/ti/p/@528oihrm'],   // LINE Official Account ของบริษัท (ปลายทางจริงของ lin.ee) · เพิ่มลิงก์ทางการอื่นได้ เช่น Facebook Page · เช่น LINE Official, Facebook Page (ใส่เฉพาะที่เป็นของบริษัทนี้)
+  facebook: null,     // ลิงก์เพจ Facebook ทางการของ SafeAct (ยังไม่ได้รับจากเจ้าของ) — ใส่แล้วหน้า /law-updates/2569/ แสดงปุ่ม "ติดตามเพจ Facebook" · ควรใส่ใน sameAs ด้วย
   vatId: null,         // เลขประจำตัวผู้เสียภาษีมูลค่าเพิ่ม ถ้าจดทะเบียน VAT
   appName: 'SafeAct Club',
   // ลิงก์แอปบน App Store (เปิดให้ดาวน์โหลดใน App Store ไทย 26 พ.ย. 2569) · แอปใช้ได้เฉพาะลูกค้าองค์กรแผนที่มีสิทธิ์แอปมือถือ (APP_PLAN ใน plans.js · 26 พ.ย. 2569 = Business ขึ้นไป)

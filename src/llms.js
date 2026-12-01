@@ -9,6 +9,7 @@ import { LAWS, MONTHS12, SUM12, CATEGORY_GROUPS, CATEGORIES } from './data/laws.
 import { STANDARD_GROUPS } from './data/standards.js';
 import { AI_ROWS, AI_POINTS } from './data/ai.js';
 import { ROUTES } from './seo.js';
+import { yearPages, yearPath } from './data/law-rules.js';
 
 const lawCount = LAW_LIBRARY.count.toLocaleString('en-US');
 const link = (label, path, note) => `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ''}`;
@@ -37,6 +38,7 @@ const pages = () => [
   link(title('/features/'), '/features/', ROUTES['/features/'].description),
   link(title('/ai/'), '/ai/', ROUTES['/ai/'].description),
   link(title('/law-updates/'), '/law-updates/', ROUTES['/law-updates/'].description),
+  ...yearPages(LAWS.syncedIso).map((be) => link(title(yearPath(be)), yearPath(be), ROUTES[yearPath(be)].description)),
   link(title('/pricing/'), '/pricing/', ROUTES['/pricing/'].description),
   link(title('/about/'), '/about/', ROUTES['/about/'].description),
   link(title('/contact/'), '/contact/', ROUTES['/contact/'].description.replace(/ /g, ' ')),
