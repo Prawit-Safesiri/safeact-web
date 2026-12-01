@@ -1,6 +1,7 @@
 import StoreBadges from '../components/StoreBadges.jsx';
 import { Link } from 'react-router-dom';
 import AiMotion from '../components/AiMotion.jsx';
+import RegisterMotion from '../components/RegisterMotion.jsx';
 import { checkoutLink, COMPANY, AI_DISCLAIMER } from '../data/company.js';
 import { LAW_CATEGORIES, LAW_LIBRARY, FEATURES } from '../data/service.js';
 import { useLivePlans } from '../data/plans-live.js';
@@ -89,7 +90,30 @@ export default function Features() {
         </div>
       </section>
 
-      <section className="section section--alt" aria-labelledby="workflow">
+      {/* ทะเบียนกฎหมาย — เจ้าของสั่ง 1 ธ.ค. 2569 (มีจริงในระบบ แผน Business ขึ้นไป) · ข้อความตรวจกับหน้า /legal-register ของระบบสมาชิก */}
+      <section className="section section--alt" aria-labelledby="legal-register">
+        <div className="container">
+          <header className="section-head">
+            <p className="t-eyebrow" style={{ marginBottom: 8 }}>ISO 9001 · ISO 14001 · ISO 45001</p>
+            <h2 id="legal-register" className="t-h1" style={{ scrollMarginTop: 80 }}>ทะเบียนกฎหมาย</h2>
+            <p className="t-lead">ระบุกฎหมายที่เกี่ยวข้องกับกิจการ ประเมินความสอดคล้องทีละฉบับ และออกรายงานให้ผู้ตรวจได้จากระบบเดียวกับข้อมูลกฎหมาย</p>
+          </header>
+        </div>
+        <div className="container--wide">
+          <RegisterMotion />
+          <p className="pm-note">ภาพจำลองหน้าจอทะเบียนกฎหมาย ข้อมูลในภาพเป็นตัวอย่าง</p>
+        </div>
+        <div className="container">
+          <ul className="props" style={{ marginTop: 64 }}>
+            <li><h3 className="t-h4">ตั้งต้นใน 4 ขั้น</h3><p>เลือกบัญชีตามกฎกระทรวงการจัดให้มี จป. พ.ศ. 2565 ประเภทกิจการ กิจกรรมเสี่ยง และจำนวนลูกจ้าง ระบบจัดชุดกฎหมายที่เกี่ยวข้องให้ แล้วเพิ่มจากคลังกฎหมายได้เอง</p></li>
+            <li><h3 className="t-h4">ประเมินทีละฉบับ</h3><p>บันทึกผลสอดคล้อง ไม่สอดคล้อง รอประเมิน หรือไม่เกี่ยวข้อง พร้อมหลักฐาน ผู้ประเมิน และวันที่ เห็น % ความสอดคล้องและรอบประเมินถัดไปทุก 6 เดือน กฎหมายใหม่แต่ละเดือนประเมินต่อได้ทันที</p></li>
+            <li><h3 className="t-h4">รายงานสำหรับผู้ตรวจ</h3><p>ส่งออก PDF ทั้งทะเบียนหรือรายเดือน รองรับการชี้บ่งและประเมินความสอดคล้องตามกฎหมายของ ISO 14001 / 45001 ข้อ 6.1.3, 9.1.2 และ ISO 9001 ข้อ 8.2.2, 8.2.3</p></li>
+          </ul>
+          <p className="t-small muted" style={{ textAlign: 'center', marginTop: 40 }}>มีในแผน {planFrom('legal_register')} · ใช้ได้ทั้งบนเว็บและแอป iPhone</p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="workflow">
         <div className="container">
           <header className="section-head">
             <h2 id="workflow" className="t-h1" style={{ scrollMarginTop: 80 }}>ระบบงานความปลอดภัย</h2>
@@ -113,7 +137,7 @@ export default function Features() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="library">
+      <section className="section section--alt" aria-labelledby="library">
         <div className="container">
           <h2 id="library" className="visually-hidden">คลังเอกสารและสไลด์ความปลอดภัย</h2>
           <Row id="documents"

@@ -25,7 +25,7 @@ export const joinTh = (names) => (names.length < 2 ? names.join('') : `${names.s
 
 // ฟีเจอร์ที่ข้อความบนเว็บพูดถึง (ข้อความ "มีในแผน …" หน้าฟีเจอร์ คำถามที่พบบ่อย ป้าย App Store)
 // ชุดที่ build ไว้ต้องมีครบ (build ล้มถ้าไม่มี) · ข้อมูลล่าสุดที่ไม่มีข้อใดเลย → หน้าเว็บใช้ชุดที่ build ต่อ เพราะเนื้อหาที่บรรยายฟีเจอร์นั้นต้องแก้โดยคน
-export const REQUIRED_ITEMS = ['laws', 'standards', 'notifications', 'documents', 'presentations', 'action_plan', 'hearing', 'ai', 'mobile_app'];
+export const REQUIRED_ITEMS = ['laws', 'standards', 'notifications', 'documents', 'presentations', 'action_plan', 'hearing', 'legal_register', 'ai', 'mobile_app'];
 
 // ตารางเปรียบเทียบ: กลุ่มแถวตาม item_key ของระบบสมาชิก (เรียงในกลุ่มตาม ord ของระบบ)
 // เมนูใหม่ที่ยังไม่อยู่ในรายการนี้ → กลุ่มที่มี other · บรรทัดเพิ่มเติมที่พิมพ์เอง (extra_features เช่น บริการของ Enterprise) → กลุ่มที่มี extras
