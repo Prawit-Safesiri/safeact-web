@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import AiMotion from '../components/AiMotion.jsx';
+import RegisterMotion from '../components/RegisterMotion.jsx';
 import HeroMotion from '../components/HeroMotion.jsx';
 import PadMotion from '../components/PadMotion.jsx';
 import AiDetail from '../components/AiDetail.jsx';
@@ -158,6 +159,23 @@ export default function Home() {
                 <Link className="more tile__more" to="/features/#documents">ดูคลังเอกสารและสไลด์</Link>
               </div>
             </li>
+            {/* ทะเบียนกฎหมาย (เจ้าของสั่ง 1 ธ.ค. 2569) — การ์ดภาพรวมเป็นภาพจำลอง ข้อมูลตัวอย่าง */}
+            <li className="tile tile--full">
+              <div className="frow" style={{ gap: 0 }}>
+                <div className="tile__body" style={{ padding: 'clamp(28px,5vw,64px)' }}>
+                  <h3 className="tile__head">
+                    <span className="tile__kicker">ทะเบียนกฎหมาย · ISO 9001 / 14001 / 45001</span>{' '}
+                    <span className="t-h3">รู้ว่ากฎหมายไหนเกี่ยวกับคุณ และทำตามครบหรือยัง</span>
+                  </h3>
+                  <p style={{ marginTop: 12 }}>ตั้งต้นทะเบียนใน 4 ขั้นตามกฎกระทรวง จป. 2565 ประเมินความสอดคล้องทีละฉบับพร้อมหลักฐาน แล้วส่งออกรายงาน PDF ให้ผู้ตรวจได้ทันที</p>
+                  <p className="t-small muted" style={{ marginTop: 12 }}>มีในแผน {P.planFrom('legal_register')}</p>
+                  <Link className="more tile__more" to="/features/#legal-register">ดูทะเบียนกฎหมาย</Link>
+                </div>
+                <div style={{ padding: 'clamp(8px,4vw,56px)', display: 'flex', alignItems: 'center' }}>
+                  <RegisterMotion variant="summary" />
+                </div>
+              </div>
+            </li>
             <li className="tile tile--full tile--dark">
               <div className="frow" style={{ gap: 0 }}>
                 <div className="tile__body" style={{ padding: 'clamp(28px,5vw,64px)' }}>
@@ -248,7 +266,7 @@ export default function Home() {
           </header>
           <ol className="steps">
             <li><h3>เลือกแผน</h3><p>ทดลองฟรี 30 วัน หรือเลือกแผนรายปีที่เหมาะกับทีม</p></li>
-            <li><h3>ชำระเงินอย่างปลอดภัย</h3><p>บัตร PromptPay TrueMoney หรือโมบาย/อินเทอร์เน็ตแบงก์กิ้ง SCB</p></li>
+            <li><h3>ชำระเงินอย่างปลอดภัย</h3><p>บัตร PromptPay หรือโมบาย/อินเทอร์เน็ตแบงก์กิ้ง SCB</p></li>
             <li><h3>เปิดสิทธิทันที</h3><p>ระบบบันทึกวันเริ่มและวันสิ้นสุดสมาชิก พร้อมออกใบเสร็จ/ใบกำกับภาษีอิเล็กทรอนิกส์</p></li>
             <li><h3>ติดตามและลงมือ</h3><p>เลือกกฎหมายที่ติดตาม รับแจ้งเตือน และบริหารงานความปลอดภัยในระบบ</p></li>
           </ol>

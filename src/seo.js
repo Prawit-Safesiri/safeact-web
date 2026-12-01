@@ -233,15 +233,15 @@ const crumbs = (path, name) => ({
 export const ROUTES = {
   '/': {
     title: 'SafeAct — อัปเดตกฎหมายความปลอดภัย ระบบงาน จป. ครบในที่เดียว',
-    description: 'SafeAct แพลตฟอร์มสำหรับ จป. ติดตาม สรุป และแจ้งเตือนกฎหมายความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พร้อมระบบบริหารงานความปลอดภัย ทดลองใช้ฟรี 30 วัน',
-    lastmod: withLaws('2026-11-26'),
+    description: 'SafeAct แพลตฟอร์มสำหรับ จป. ติดตาม สรุป และแจ้งเตือนกฎหมายความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พร้อมทะเบียนกฎหมาย ISO และระบบบริหารงานความปลอดภัย ทดลองใช้ฟรี 30 วัน',
+    lastmod: withLaws('2026-12-01'),
     page: { about: ID.org, mainEntity: ID.service, image: ['/assets/laws-macbook.webp', 1422, 1024] },
     nodes: () => [service(), webapp(), ...iosApp(), faqJsonLd(FAQ_GENERAL, `${SITE_URL}/#faq`)],
   },
   '/features/': {
     title: 'ฟีเจอร์ SafeAct — ระบบบริหารงานความปลอดภัยสำหรับ จป.',
-    description: `ติดตามกฎหมายและการแจ้งเตือน Action Plan รายปี โปรแกรมอนุรักษ์การได้ยิน คลังเอกสารและสไลด์ และ AI ผู้ช่วยกฎหมาย บนเว็บ และแอป iPhone สำหรับแผน ${APP_PLAN}`,
-    lastmod: withLaws('2026-11-26'),
+    description: `ติดตามกฎหมายและการแจ้งเตือน ทะเบียนกฎหมายและประเมินความสอดคล้อง ISO 9001 / 14001 / 45001 Action Plan รายปี โปรแกรมอนุรักษ์การได้ยิน คลังเอกสารและสไลด์ และ AI ผู้ช่วยกฎหมาย บนเว็บ และแอป iPhone สำหรับแผน ${APP_PLAN}`,
+    lastmod: withLaws('2026-12-01'),
     crumb: 'ฟีเจอร์',
     page: { mainEntity: ID.webapp, image: ['/assets/features/hero.webp', 2880, 1234] },
     nodes: () => [webapp(true), ...iosApp()],
@@ -265,7 +265,7 @@ export const ROUTES = {
   '/pricing/': {
     title: `แผนและราคา — เริ่ม ${baht(fromPrice())}/ปี ทดลองฟรี 30 วัน | SafeAct`,
     description: 'เปรียบเทียบแผน SafeAct: Free ทดลอง 30 วัน, Basic, Business และ Enterprise ชำระแบบรายปี ราคายังไม่รวม VAT 7% คืนเงินได้ภายใน 7 วัน',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-01',
     crumb: 'แผนและราคา',
     page: { mainEntity: ID.service },
     nodes: () => [service(true), faqJsonLd(FAQ_BILLING, `${SITE_URL}/pricing/#faq`)],

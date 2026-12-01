@@ -25,6 +25,8 @@ export const SERVICE = {
 export const FEATURES = [
   { id: 'laws', name: 'อัปเดตกฎหมาย', nav: 'ติดตามและแจ้งเตือนกฎหมาย', shot: 'laws' },
   { id: 'notifications', name: 'กฎหมายที่ติดตามและการแจ้งเตือน', shot: 'notify' },
+  // 1 ธ.ค. 2569 เจ้าของ: มีจริงในระบบ (แผน Business ขึ้นไป) แต่เว็บยังไม่พูดถึง · ภาพประกอบ = RegisterMotion (ภาพจำลอง ไม่ใช่ภาพหน้าจอ)
+  { id: 'legal-register', name: 'ทะเบียนกฎหมายและประเมินความสอดคล้อง', nav: 'ทะเบียนกฎหมาย' },
   { id: 'action-plan', name: 'Action Plan รายปี', nav: 'Action Plan รายปี', shot: 'actionplan' },
   { id: 'hearing', name: 'โปรแกรมอนุรักษ์การได้ยิน', nav: 'โปรแกรมอนุรักษ์การได้ยิน', shot: 'hearing' },
   { id: 'documents', name: 'คลังเอกสารและสไลด์ความปลอดภัย', nav: 'คลังเอกสารและสไลด์', shot: 'documents' },
