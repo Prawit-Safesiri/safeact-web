@@ -2248,3 +2248,22 @@ html:has(.lys[open]){overflow:hidden}
 .lu-yearlink{margin-top:28px;text-align:center;font-size:var(--t-body);line-height:var(--lh-body)}
 .lmd__all{margin-top:14px}
 .lmd__all .more{color:var(--link)}
+
+/* ── ISO 9001:2015 — หน้าแรก (กล่องในส่วน "โปร่งใส ปลอดภัย ตรวจสอบได้") + หน้าเกี่ยวกับเรา (#iso) · src/components/IsoCert.jsx ── */
+.iso{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:64px;margin-bottom:20px;padding:64px 72px;border-radius:var(--radius-tile);background:var(--bg-2)}
+.iso__cert{display:block;width:min(300px,100%);margin-inline:auto;border-radius:4px;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.08),0 16px 40px rgba(0,0,0,.14);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.iso__cert img{display:block;width:100%;height:auto;border-radius:inherit}
+@media (hover:hover){.iso__cert:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(0,0,0,.08),0 24px 48px rgba(0,0,0,.18)}}
+.iso__kicker{font-size:var(--t-lead);line-height:var(--lh-lead);letter-spacing:var(--ls-lead);font-weight:600;color:var(--ink-2)}
+.iso__std{font-size:var(--t-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);margin:4px 0 16px}
+.iso__lead{font-size:var(--t-lead);line-height:var(--lh-lead);letter-spacing:var(--ls-lead)}
+.iso__meta{margin-top:12px;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+.iso .more{margin-top:20px}
+@media (max-width:1068px){.iso{gap:40px;padding:56px 48px}}
+@media (max-width:734px){.iso{grid-template-columns:1fr;gap:36px;padding:48px 24px 44px;text-align:center}.iso__cert{width:min(220px,64%)}}
+.iso-row{scroll-margin-top:calc(var(--ln-h) + 40px)}
+.iso-row .iso__cert{width:min(320px,80%)}
+.iso__dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:20px;font-size:var(--t-small);line-height:var(--lh-small)}
+.iso__dl dt{color:var(--ink-2)}
+@media (max-width:734px){.iso-row .iso__cert{width:min(240px,70%)}}

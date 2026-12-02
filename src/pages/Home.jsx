@@ -5,6 +5,7 @@ import HeroMotion from '../components/HeroMotion.jsx';
 import PadMotion from '../components/PadMotion.jsx';
 import AiDetail from '../components/AiDetail.jsx';
 import StoreBadges from '../components/StoreBadges.jsx';
+import { IsoTile } from '../components/IsoCert.jsx';
 import Faq from '../components/Faq.jsx';
 import { PlansYearly } from '../components/Plans.jsx';
 import { faqGeneral } from '../data/faq.js';
@@ -293,6 +294,8 @@ export default function Home() {
           <header className="section-head">
             <h2 id="trust-title" className="t-h1">โปร่งใส ปลอดภัย<br />ตรวจสอบได้</h2>
           </header>
+          {/* 1 ธ.ค. 2569 เจ้าของ: ชูใบรับรอง ISO 9001:2015 ของบริษัท */}
+          <IsoTile />
           <ul className="cards">
             <li className="card">
               <IconLock className="props__icon" style={{ margin: '0 0 16px', width: 36, height: 36 }} />

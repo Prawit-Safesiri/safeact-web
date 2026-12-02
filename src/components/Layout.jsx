@@ -160,6 +160,7 @@ function Footer({ pathname }) {
             <h3>บริษัท</h3>
             <ul>
               <li><Link to="/about/">เกี่ยวกับเรา</Link></li>
+              <li><Link to="/about/#iso">มาตรฐาน ISO 9001:2015</Link></li>
               <li><Link to="/contact/">ติดต่อเรา</Link></li>
               <li><a href={`tel:${COMPANY.phoneE164}`}>{COMPANY.phone}</a></li>
               <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>

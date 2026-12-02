@@ -10,6 +10,7 @@
 import { SITE_URL, APP_URL, COMPANY, LEGAL_DATES } from './data/company.js';
 import { PLANS, baht, fromPrice, APP_PLAN } from './data/plans.js';
 import { SERVICE, FEATURES, LAW_CATEGORIES } from './data/service.js';
+import { ISO9001 } from './data/certs.js';
 import { FAQ_GENERAL, FAQ_BILLING, FAQ_LAWS, faqJsonLd } from './data/faq.js';
 import { LAWS, CATEGORIES } from './data/laws.js';
 import { maxIso, yearPages, yearPath } from './data/law-rules.js';
@@ -82,6 +83,16 @@ const org = clean({
     ...LAW_CATEGORIES.map((c) => (c.startsWith('กฎหมาย') ? c : `กฎหมาย${c}`)),
   ],
   sameAs: COMPANY.sameAs,
+  // ใบรับรองระบบบริหารงานคุณภาพของบริษัท (ไม่ใช่ของตัวบริการ — ดู src/data/certs.js) · expires = Surveillance/Expiry Date บนใบรับรอง
+  hasCertification: {
+    '@type': 'Certification',
+    name: `${ISO9001.standard} ${ISO9001.systemEn}`,
+    certificationIdentification: ISO9001.certNo,
+    issuedBy: { '@type': 'Organization', name: ISO9001.body },
+    validFrom: ISO9001.issued.iso,
+    expires: ISO9001.surveillance.iso,
+    url: `${SITE_URL}${ISO9001.pdf}`,
+  },
   contactPoint: ['sales', 'customer support'].map((contactType) => ({
     '@type': 'ContactPoint',
     contactType,

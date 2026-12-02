@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import PadMotion from '../components/PadMotion.jsx';
+import { IsoRow } from '../components/IsoCert.jsx';
 import { COMPANY, fullAddress, aboutServiceText } from '../data/company.js';
+import { ISO9001 } from '../data/certs.js';
 import { useLivePlans } from '../data/plans-live.js';
 
 export default function About() {
@@ -31,6 +33,8 @@ export default function About() {
             <div className="frow__media about-icon"><img src="/assets/app-icon-600.webp" srcSet="/assets/app-icon-352.webp 352w, /assets/app-icon-600.webp 600w, /assets/app-icon-lg.webp 1024w"
               sizes="300px" width="600" height="600" alt={`ไอคอนแอป ${COMPANY.appName} ของ SafeAct`} loading="lazy" decoding="async" /></div>
           </div>
+          {/* 1 ธ.ค. 2569 เจ้าของ: ชูใบรับรอง ISO 9001:2015 · ลิงก์ในส่วนท้ายเว็บมาที่ #iso */}
+          <IsoRow />
         </div>
       </section>
 
@@ -56,6 +60,7 @@ export default function About() {
             <dt className="muted">เลขทะเบียน / ผู้เสียภาษี</dt><dd>{COMPANY.taxId}</dd>
             <dt className="muted">ชื่อบริการ</dt><dd>{COMPANY.brand} ({COMPANY.brandTh})</dd>
             <dt className="muted">วันจดทะเบียน</dt><dd>{COMPANY.registeredOnTh}</dd>
+            <dt className="muted">มาตรฐานที่ได้รับการรับรอง</dt><dd>{ISO9001.standard} {ISO9001.system} (<a href={ISO9001.pdf} target="_blank" rel="noopener">ใบรับรองเลขที่ {ISO9001.certNo}</a>)</dd>
             <dt className="muted">ที่ตั้ง</dt><dd>{fullAddress()}</dd>
             <dt className="muted">เวลาทำการ</dt><dd>{COMPANY.hours}</dd>
             <dt className="muted">โทรศัพท์</dt><dd><a href={`tel:${COMPANY.phoneE164}`}>{COMPANY.phone}</a></dd>
