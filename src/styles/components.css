@@ -378,30 +378,6 @@
   .gf__dir{grid-template-columns:1fr 1fr}
   .gf__legal{flex-direction:column}
 }
-/* ปุ่ม "ตั้งค่าคุกกี้" ท้ายเว็บ — หน้าตาเหมือนลิงก์ข้างเคียง */
-.gf__cookie{background:none;border:0;padding:0;font:inherit;color:rgba(0,0,0,.8)}
-.gf__cookie:hover{text-decoration:underline}
-
-/* ═══════ COOKIE CONSENT — แถบขอความยินยอมคุกกี้วัดผลโฆษณา (src/components/CookieConsent.jsx)
-   ลอยล่างจอ กระจกฝ้าแบบเมนู apple.com · ปุ่มไม่ยอมรับ/ยอมรับขนาดเท่ากัน ═══════ */
-.cc{position:fixed;z-index:60;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);
-  width:min(var(--content),calc(100% - 32px));display:flex;align-items:center;gap:16px 24px;padding:18px 22px;
-  border-radius:var(--radius-card);background:rgba(250,250,252,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-  box-shadow:0 0 0 1px var(--line-soft),0 12px 40px rgba(0,0,0,.14);color:var(--ink);
-  font-size:var(--t-small);line-height:var(--lh-small);animation:cc-in .4s var(--ease) both}
-.cc:focus{outline:none}
-.cc__text{flex:1;min-width:0}
-.cc__title{font-size:var(--t-small);line-height:var(--lh-small);font-weight:600;margin-bottom:2px}
-.cc__text p{color:var(--ink-2)}
-.cc__actions{display:flex;gap:10px;flex-shrink:0}
-.cc__actions .btn{min-width:104px}
-@keyframes cc-in{from{opacity:0;transform:translate(-50%,12px)}}
-@media (prefers-reduced-motion:reduce){.cc{animation:none}}
-@media (max-width:734px){
-  .cc{flex-direction:column;align-items:stretch;padding:16px}
-  .cc__actions .btn{flex:1}
-}
-
 /* STAGGERED FADE-IN: ไม่มีกฎซ่อนเนื้อหาใน CSS — src/staggered.js ซ่อนเฉพาะกล่องใต้จอหลังผู้ใช้เลื่อนจริง (เนื้อหามองเห็นเป็นค่าเริ่มต้น) */
 
 /* ═══════ AI MOTION — โมชั่นพรีเซนต์ AI ผู้ช่วยกฎหมาย (src/components/AiMotion.jsx)

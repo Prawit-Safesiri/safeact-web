@@ -4,6 +4,7 @@ import { BrowserRouter, MemoryRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { ROUTES, normPath } from './seo.js';
 import { loadYearsSnapshot } from './data/law-years.js';
+import { clearOldAdCookies } from './cookie-cleanup.js';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
@@ -35,3 +36,5 @@ const start = () => {
 // (โหลดไม่สำเร็จ → เริ่มต่อ หน้าแสดง "กำลังโหลด" แล้วลองใหม่เอง)
 if (/^\/law-updates\/\d{4}\/$/.test(here)) loadYearsSnapshot().then(start, start);
 else start();
+// คุกกี้วัดผลโฆษณาที่เหลือจากแถบยินยอมเดิม (เลิกใช้ 3 ธ.ค. 2569) — รายละเอียดใน src/cookie-cleanup.js
+clearOldAdCookies();

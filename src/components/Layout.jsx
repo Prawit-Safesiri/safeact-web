@@ -6,8 +6,6 @@ import NotFound from '../pages/NotFound.jsx';
 import LocalNav from './LocalNav.jsx';
 import StoreBadges from './StoreBadges.jsx';
 import LineAddFriend from './LineAddFriend.jsx';
-import CookieConsent from './CookieConsent.jsx';
-import { openConsent } from '../consent.js';
 import { initStaggered } from '../staggered.js';
 import { markLoadedImages } from '../imgfade.js';
 import { LAWS } from '../data/laws.js';
@@ -187,8 +185,6 @@ function Footer({ pathname }) {
             <li><Link to="/privacy/">นโยบายความเป็นส่วนตัว</Link></li>
             <li><Link to="/terms/">ข้อกำหนดการใช้บริการ</Link></li>
             <li><Link to="/refund-policy/">การยกเลิกและการคืนเงิน</Link></li>
-            {/* เปิดแถบความยินยอมคุกกี้อีกครั้ง — ยอมรับ/ถอนความยินยอมได้ทุกเมื่อ (src/consent.js) */}
-            <li><button type="button" className="gf__cookie" onClick={openConsent}>ตั้งค่าคุกกี้</button></li>
           </ul>
         </div>
       </div>
@@ -220,7 +216,6 @@ export default function Layout() {
       {/* URL ที่ไม่ตรงกับหน้าจริงแบบตรงตัว (เช่น /Pricing/ หรือ /pricing//) แสดงหน้า 404 ให้ตรงกับ head ที่เป็น noindex */}
       {ROUTES[normPath(pathname)] ? <Outlet /> : <NotFound />}
       <Footer pathname={pathname} />
-      <CookieConsent />
     </>
   );
 }
