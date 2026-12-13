@@ -1,5 +1,5 @@
 {
-  "syncedIso": "2026-12-01",
+  "syncedIso": "2026-12-13",
   "plans": [
     {
       "key": "free",
@@ -9,7 +9,7 @@
       "features": [
         "อัปเดตกฎหมาย",
         "อัปเดตมาตรฐานสากล",
-        "รายการกฎหมายที่ติดตาม"
+        "รายการกฎหมายที่ติดดาว"
       ],
       "extra_features": [],
       "badge": "ทดลองฟรี",
@@ -23,7 +23,7 @@
       "features": [
         "อัปเดตกฎหมาย",
         "อัปเดตมาตรฐานสากล",
-        "รายการกฎหมายที่ติดตาม",
+        "รายการกฎหมายที่ติดดาว",
         "หน้าภาพรวมองค์กร (Dashboard)",
         "แจ้งเตือนกฎหมายทางเว็บและอีเมล",
         "คลังไฟล์เอกสาร WI/SDS",
@@ -46,7 +46,8 @@
         "โปรแกรมอนุรักษ์การได้ยิน",
         "ทะเบียนกฎหมายและประเมินความสอดคล้อง (ISO 9001 / 14001 / 45001)",
         "AI ผู้ช่วยกฎหมาย 200 ข้อความ/เดือน",
-        "ใช้งานแอปมือถือ SafeAct Club บน iPhone"
+        "ใช้งานแอปมือถือ SafeAct Club บน iPhone",
+        "เดินตรวจความปลอดภัย"
       ],
       "extra_features": [],
       "badge": "ได้รับความนิยม",
@@ -96,7 +97,7 @@
       "plan": "free",
       "ord": 20,
       "item_key": "laws_followed",
-      "label": "รายการกฎหมายที่ติดตาม"
+      "label": "รายการกฎหมายที่ติดดาว"
     },
     {
       "plan": "basic",
@@ -114,7 +115,7 @@
       "plan": "basic",
       "ord": 20,
       "item_key": "laws_followed",
-      "label": "รายการกฎหมายที่ติดตาม"
+      "label": "รายการกฎหมายที่ติดดาว"
     },
     {
       "plan": "basic",
@@ -162,7 +163,7 @@
       "plan": "business",
       "ord": 20,
       "item_key": "laws_followed",
-      "label": "รายการกฎหมายที่ติดตาม"
+      "label": "รายการกฎหมายที่ติดดาว"
     },
     {
       "plan": "business",
@@ -219,6 +220,12 @@
       "label": "ใช้งานแอปมือถือ SafeAct Club บน iPhone"
     },
     {
+      "plan": "business",
+      "ord": 212,
+      "item_key": "safety_walk",
+      "label": "เดินตรวจความปลอดภัย"
+    },
+    {
       "plan": "enterprise",
       "ord": 10,
       "item_key": "laws",
@@ -234,7 +241,7 @@
       "plan": "enterprise",
       "ord": 20,
       "item_key": "laws_followed",
-      "label": "รายการกฎหมายที่ติดตาม"
+      "label": "รายการกฎหมายที่ติดดาว"
     },
     {
       "plan": "enterprise",
@@ -289,6 +296,12 @@
       "ord": 100,
       "item_key": "mobile_app",
       "label": "ใช้งานแอปมือถือ SafeAct Club บน iPhone"
+    },
+    {
+      "plan": "enterprise",
+      "ord": 212,
+      "item_key": "safety_walk",
+      "label": "เดินตรวจความปลอดภัย"
     }
   ]
 }

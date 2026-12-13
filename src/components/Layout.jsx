@@ -132,6 +132,7 @@ function Footer({ pathname }) {
               {YEAR_PAGES.map((be) => <li key={be}><Link to={yearPath(be)}>กฎหมายใหม่ประจำเดือน ปี {be}</Link></li>)}
               <li><Link to="/features/#action-plan">Action Plan รายปี</Link></li>
               <li><Link to="/features/#hearing">โปรแกรมอนุรักษ์การได้ยิน</Link></li>
+              <li><Link to="/features/#safety-walk">เดินตรวจความปลอดภัย</Link></li>
               <li><Link to="/features/#workflow">ระบบบริหารงานความปลอดภัย</Link></li>
               <li><Link to="/features/#ai">AI ผู้ช่วยกฎหมาย</Link></li>
               <li><Link to="/ai/">AI SafeAct ต่างกับ AI ทั่วไป</Link></li>
