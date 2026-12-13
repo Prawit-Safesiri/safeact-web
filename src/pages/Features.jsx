@@ -2,6 +2,8 @@ import StoreBadges from '../components/StoreBadges.jsx';
 import { Link } from 'react-router-dom';
 import AiMotion from '../components/AiMotion.jsx';
 import RegisterMotion from '../components/RegisterMotion.jsx';
+import { SwFlow, SwPhone, SwReport, nw } from '../components/SafetyWalk.jsx';
+import { SW_TEMPLATES, SW_DUE_DAYS, SW_FREQUENCIES } from '../data/safety-walk.js';
 import { checkoutLink, COMPANY, AI_DISCLAIMER } from '../data/company.js';
 import { LAW_CATEGORIES, LAW_LIBRARY, FEATURES } from '../data/service.js';
 import { useLivePlans } from '../data/plans-live.js';
@@ -26,7 +28,7 @@ function Row({ id, also, eyebrow, title, body, detail, points, media, flip, plan
         <h3 className="frow__head"><span className="t-eyebrow">{eyebrow}</span>{' '}<span className="t-h3">{title}</span></h3>
         <p>{body}</p>
         {detail && <p id={also} style={{ marginTop: 12, scrollMarginTop: 80 }}>{detail}</p>}
-        <ul className="checks">{points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <ul className="checks">{points.map((p, i) => <li key={i}>{p}</li>)}</ul>
         {plan && <p className="t-small muted" style={{ marginTop: 20 }}>มีในแผน {plan}</p>}
       </div>
     </div>
@@ -113,7 +115,50 @@ export default function Features() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="workflow">
+      {/* เดินตรวจความปลอดภัย — เจ้าของสั่ง 13 ธ.ค. 2569 · ตรวจกับแอป iOS 1.6 (39) / Android versionCode 5 และเว็บสมาชิก (safeact-connect-hub 24f28ff)
+          ภาพจากแอปจริง ข้อมูลตัวอย่าง · ตัวเลขและชื่อแบบตรวจอยู่ใน src/data/safety-walk.js */}
+      <section className="section section--clip" aria-labelledby="safety-walk">
+        <div className="container">
+          <header className="section-head">
+            <p className="t-eyebrow" style={{ marginBottom: 8 }}>Safety Walk</p>
+            <h2 id="safety-walk" className="t-h1" style={{ scrollMarginTop: 80 }}>เดินตรวจความปลอดภัย</h2>
+            <p className="t-lead">เดินตรวจหน้างานด้วยมือถือ บันทึกผลพร้อมรูป มอบหมายงานแก้ไข ตามจนปิดงาน แล้วออกรายงาน PDF ได้ทันที เดินตรวจเสร็จก็จบ ไม่ต้องกลับมาทำเอกสารใหม่</p>
+          </header>
+        </div>
+        <div className="container--wide">
+          <SwFlow />
+        </div>
+        <div className="container sw-gap">
+          <Row
+            eyebrow="เริ่มรอบตรวจ" title="ตรวจตามแบบตรวจ หรือบันทึกปัญหาที่เจอได้ทันที"
+            body={nw('เลือกพื้นที่และแบบตรวจ แล้วเดินตรวจทีละข้อพร้อม{คะแนนความปลอดภัย} เจอปัญหานอกแบบตรวจก็เลือก “{พบปัญหา · บันทึกด่วน}” ในแอป ถ่ายรูป เลือก{ระดับความเสี่ยง} แล้วระบบ{สร้างงานแก้ไข}ให้ทันที')}
+            points={[
+              nw(`แบบตรวจมาตรฐาน ${SW_TEMPLATES.length} ชุด: ${SW_TEMPLATES.map((t) => `{${t}}`).join(' · ')}`),
+              nw('ทำสำเนาแล้วปรับข้อตรวจ เกณฑ์ปิดงาน และ{กฎหมายที่เกี่ยวข้อง}ให้เข้ากับพื้นที่ของคุณ'),
+              'จบการตรวจด้วยลายเซ็นผู้ตรวจ เห็นคะแนนทันที',
+            ]}
+            media={<SwPhone shot="quick" className="swp--row" sizes="(min-width: 735px) 280px, 64vw" />}
+          />
+          <Row flip
+            eyebrow="รายงานและภาพรวม" title="รายงาน PDF พร้อมรูปและลายเซ็น ส่งต่อได้ทันที"
+            body={nw('ทุกรอบออกรายงาน PDF ขนาด A4 มีคะแนน ผลรายข้อ {ข้อบกพร่อง}พร้อม{รูปก่อน–หลัง} {กฎหมายที่เกี่ยวข้อง} และลายเซ็น{ผู้ตรวจ}กับ{ผู้อนุมัติปิดงาน}')}
+            points={[
+              'ภาพรวมบอกข้อที่ไม่ผ่านบ่อยที่สุด และข้อที่พบซ้ำในพื้นที่เดิม',
+              'เทียบพื้นที่ด้วยจำนวนข้อบกพร่องต่อ 100 ข้อที่ตรวจ',
+              'งานแก้ไขจากการเดินตรวจรวมอยู่ในหน้า Action Plan บนเว็บ',
+            ]}
+            media={<SwReport />}
+          />
+          <ul className="props sw-gap">
+            <li><h3 className="t-h4">ตารางรอบตรวจ</h3><p>{nw(`ตั้งรอบเดินตรวจของ{แต่ละพื้นที่} ${SW_FREQUENCIES.slice(0, -1).map((f) => `{${f}}`).join(' ')} หรือ{${SW_FREQUENCIES.at(-1)}} แล้วรับแจ้งเตือน{เมื่อใกล้ถึงรอบ}`)}</p></li>
+            <li><h3 className="t-h4">ไม่หลุดกำหนด</h3><p>{nw(`{วันกำหนดเสร็จ}ตั้งตามความเสี่ยง {สูง ${SW_DUE_DAYS.high} วัน} {กลาง ${SW_DUE_DAYS.medium} วัน} {ต่ำ ${SW_DUE_DAYS.low} วัน} แก้ได้เอง งานที่{เลยกำหนด}ขึ้นป้ายเตือน และ{มีแจ้งเตือน}{ก่อนถึงวัน}`)}</p></li>
+            <li><h3 className="t-h4">แอปและเว็บข้อมูลเดียวกัน</h3><p>{nw('เดินตรวจหน้างานด้วย{แอปบน iPhone} แล้วเปิดดูรอบตรวจ งานแก้ไข และภาพรวม{บนคอมพิวเตอร์}ต่อได้ทันที')}</p></li>
+          </ul>
+          <p className="t-small muted" style={{ textAlign: 'center', marginTop: 40 }}>มีในแผน {planFrom('safety_walk')} · ภาพหน้าจอจากแอปจริง ชื่อ ข้อมูล และรูปในภาพเป็นตัวอย่าง</p>
+        </div>
+      </section>
+
+      <section className="section section--alt" aria-labelledby="workflow">
         <div className="container">
           <header className="section-head">
             <h2 id="workflow" className="t-h1" style={{ scrollMarginTop: 80 }}>ระบบงานความปลอดภัย</h2>
@@ -137,7 +182,7 @@ export default function Features() {
         </div>
       </section>
 
-      <section className="section section--alt" aria-labelledby="library">
+      <section className="section" aria-labelledby="library">
         <div className="container">
           <h2 id="library" className="visually-hidden">คลังเอกสารและสไลด์ความปลอดภัย</h2>
           <Row id="documents"

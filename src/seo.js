@@ -263,15 +263,15 @@ const yearRoutes = () => Object.fromEntries(yearPages(LAWS.syncedIso).map((be) =
 export const ROUTES = {
   '/': {
     title: 'SafeAct — อัปเดตกฎหมายความปลอดภัย ระบบงาน จป. ครบในที่เดียว',
-    description: 'SafeAct แพลตฟอร์มสำหรับ จป. ติดตาม สรุป และแจ้งเตือนกฎหมายความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พร้อมทะเบียนกฎหมาย ISO และระบบบริหารงานความปลอดภัย ทดลองใช้ฟรี 30 วัน',
-    lastmod: withLaws('2026-12-01'),
+    description: 'SafeAct แพลตฟอร์มสำหรับ จป. ติดตาม สรุป และแจ้งเตือนกฎหมายความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พร้อมทะเบียนกฎหมาย ISO เดินตรวจความปลอดภัย และระบบบริหารงานความปลอดภัย ทดลองใช้ฟรี 30 วัน',
+    lastmod: withLaws('2026-12-13'),
     page: { about: ID.org, mainEntity: ID.service, image: ['/assets/laws-macbook.webp', 1422, 1024] },
     nodes: () => [service(), webapp(), ...iosApp(), faqJsonLd(FAQ_GENERAL, `${SITE_URL}/#faq`)],
   },
   '/features/': {
     title: 'ฟีเจอร์ SafeAct — ระบบบริหารงานความปลอดภัยสำหรับ จป.',
-    description: `ติดตามกฎหมายและการแจ้งเตือน ทะเบียนกฎหมายและประเมินความสอดคล้อง ISO 9001 / 14001 / 45001 Action Plan รายปี โปรแกรมอนุรักษ์การได้ยิน คลังเอกสารและสไลด์ และ AI ผู้ช่วยกฎหมาย บนเว็บ และแอป iPhone สำหรับแผน ${APP_PLAN}`,
-    lastmod: withLaws('2026-12-01'),
+    description: `ติดตามกฎหมายและการแจ้งเตือน ทะเบียนกฎหมายและประเมินความสอดคล้อง ISO 9001 / 14001 / 45001 เดินตรวจความปลอดภัย Action Plan รายปี โปรแกรมอนุรักษ์การได้ยิน คลังเอกสารและสไลด์ และ AI ผู้ช่วยกฎหมาย บนเว็บ และแอป iPhone สำหรับแผน ${APP_PLAN}`,
+    lastmod: withLaws('2026-12-13'),
     crumb: 'ฟีเจอร์',
     page: { mainEntity: ID.webapp, image: ['/assets/features/hero.webp', 2880, 1234] },
     nodes: () => [webapp(true), ...iosApp()],

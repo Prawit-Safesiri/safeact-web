@@ -6,6 +6,7 @@ import PadMotion from '../components/PadMotion.jsx';
 import AiDetail from '../components/AiDetail.jsx';
 import StoreBadges from '../components/StoreBadges.jsx';
 import { IsoTile } from '../components/IsoCert.jsx';
+import { SwPair, nw } from '../components/SafetyWalk.jsx';
 import Faq from '../components/Faq.jsx';
 import { PlansYearly } from '../components/Plans.jsx';
 import { faqGeneral } from '../data/faq.js';
@@ -144,6 +145,21 @@ export default function Home() {
                 width="2320" height="1740" loading="lazy" decoding="async"
                 alt="แผนผังระดับเสียง (Noise Contour Map) แสดงจุดตรวจวัดและระดับ dB(A) ในอาคารผลิต" />
             </li>
+            {/* เดินตรวจความปลอดภัย (เจ้าของสั่ง 13 ธ.ค. 2569) — ภาพจากแอปจริง ข้อมูลตัวอย่าง */}
+            <li className="tile tile--full">
+              <div className="frow" style={{ gap: 0 }}>
+                <div className="tile__body" style={{ padding: 'clamp(28px,5vw,64px)' }}>
+                  <h3 className="tile__head">
+                    <span className="tile__kicker">เดินตรวจความปลอดภัย</span>{' '}
+                    <span className="t-h3">{nw('ตรวจ มอบหมาย ติดตาม {ปิดงาน} {จบในมือถือเครื่องเดียว}')}</span>
+                  </h3>
+                  <p style={{ marginTop: 12 }}>{nw('เดินตรวจหน้างานตาม{แบบตรวจมาตรฐาน} {ถ่ายรูปเป็นหลักฐาน} ข้อที่ไม่ผ่าน{กลายเป็นงานแก้ไข}ให้เอง ตามจน{ปิดงาน}ด้วยลายเซ็น แล้วออก{รายงาน PDF} ได้ทันที')}</p>
+                  <p className="t-small muted" style={{ marginTop: 12 }}>มีในแผน {P.planFrom('safety_walk')}</p>
+                  <Link className="more tile__more" to="/features/#safety-walk">ดูเดินตรวจความปลอดภัย</Link>
+                </div>
+                <SwPair />
+              </div>
+            </li>
             <li className="tile tile--wide">
               <div className="tile__body">
                 <IconBell className="props__icon" style={{ margin: '0 0 16px', width: 40, height: 40 }} />
@@ -211,6 +227,7 @@ export default function Home() {
           <ul className="checks app-checks">
             <li>ดูการแจ้งเตือนกฎหมายที่ติดตามได้ในแอป</li>
             <li>อ่านรายละเอียดกฎหมายและถาม AI ได้แม้อยู่หน้างาน</li>
+            <li>เดินตรวจความปลอดภัย ถ่ายรูปและบันทึกผลจากหน้างานได้ในแอป</li>
             <li>บัญชีเดียวใช้ได้ทั้งเว็บและแอป {COMPANY.appName} บน iPhone</li>
           </ul>
           <StoreBadges className="stores--center" />

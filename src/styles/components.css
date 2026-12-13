@@ -213,7 +213,7 @@
 .tile a.tile__link{color:inherit}
 .tile a.tile__link:hover{text-decoration:none}
 @media (hover:hover){.tile:has(a.tile__link):hover{transform:scale(1.01);box-shadow:2px 4px 16px rgba(0,0,0,.12)}}
-@media (max-width:1068px){.tile,.tile--wide{grid-column:span 3}}
+@media (max-width:1068px){.tile,.tile--wide{grid-column:span 3}.tile.tile--full{grid-column:1/-1}}   /* ไทล์เต็มแถวยังเต็มแถวบนแท็บเล็ต (เดิมถูกบีบเหลือครึ่ง) */
 @media (max-width:734px){.tiles{grid-template-columns:1fr;gap:16px}.tile,.tile--wide{grid-column:1/-1}.tile__body{padding:28px 24px 24px}}
 
 /* ═══════ STEPS ═══════ */
@@ -2243,3 +2243,37 @@ html:has(.lys[open]){overflow:hidden}
 .iso__dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:20px;font-size:var(--t-small);line-height:var(--lh-small)}
 .iso__dl dt{color:var(--ink-2)}
 @media (max-width:734px){.iso-row .iso__cert{width:min(240px,70%)}}
+
+/* ═══════ เดินตรวจความปลอดภัย (src/components/SafetyWalk.jsx) ═══════ */
+/* กรอบมือถือ: ขอบดำ 2.6% ของความกว้าง · มุมโค้งตามสัดส่วนภาพ 1206×2622 (ค่าแนวตั้ง = แนวนอน ÷ 2.17) */
+.swp{padding:2.6%;border-radius:15.5% / 7.3%;background:#1d1d1f;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 30px 60px -28px rgba(0,0,0,.38)}
+.swp img{display:block;width:100%;height:auto;border-radius:12.6% / 5.8%;background:#f2f2f7}
+.swp--row{width:min(280px,64vw);margin-inline:auto}
+/* 4 ขั้น ตรวจ → มอบหมาย → ติดตาม → ปิดงาน · จอแคบเลื่อนซ้าย-ขวา (เห็นภาพถัดไปโผล่ขอบ) */
+.swflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 32px;list-style:none;counter-reset:sw}
+.swflow li{counter-increment:sw;text-align:center}
+.swflow .swp{width:min(240px,100%);margin:0 auto 32px}
+.swflow h3{display:flex;align-items:center;justify-content:center;gap:10px}
+.swflow h3::before{content:counter(sw);display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--ink);color:#fff;font-family:var(--font);font-size:var(--t-small);font-weight:600;line-height:1}
+.swflow p{max-width:260px;margin:10px auto 0;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+.swflow:focus-visible{outline:2px solid var(--link);outline-offset:4px;border-radius:12px}
+@media (max-width:1068px){.swflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:734px){
+  .swflow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 8px;scroll-padding-inline:16px;scrollbar-width:none}
+  .swflow::-webkit-scrollbar{display:none}
+  .swflow li{scroll-snap-align:start}
+  .swflow .swp{width:100%}
+}
+.sw-gap{margin-top:120px}
+@media (max-width:734px){.sw-gap{margin-top:72px}}
+/* รายงาน PDF (กระดาษ A4) */
+.swdoc{width:min(420px,100%);margin-inline:auto;border-radius:6px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 60px -28px rgba(0,0,0,.32)}
+.swdoc img{display:block;width:100%;height:auto}
+/* ไทล์หน้าแรก: มือถือ 2 เครื่องเหลื่อมกัน */
+.swpair{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2.4vw,28px);padding:clamp(8px,3vw,48px) clamp(16px,4vw,56px) clamp(28px,4vw,56px)}
+.swpair .swp{width:min(210px,44%)}
+.swpair .swp + .swp{margin-top:clamp(28px,5vw,64px)}
