@@ -73,6 +73,139 @@
         "--strictPort"
       ],
       "port": 8090
+    },
+    {
+      "name": "safesiri-train-manage",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../safesiri-train-manage",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "8100",
+        "--strictPort"
+      ],
+      "port": 8100
+    },
+    {
+      "name": "hoater-pricelist",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/Users/safesiri/Desktop/Hoater Price List App/serve.js"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "staff-console",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../Safesiri ID Staff Console",
+        "run",
+        "dev"
+      ],
+      "port": 5220
+    },
+    {
+      "name": "liveforsound",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/safesiri/Desktop/Liveforsound",
+        "run",
+        "dev"
+      ],
+      "port": 5230
+    },
+    {
+      "name": "liveforsound-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/safesiri/Desktop/Liveforsound",
+        "run",
+        "preview"
+      ],
+      "port": 4230
+    },
+    {
+      "name": "liveforsound-articles",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/safesiri/Desktop/Liveforsound",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5232",
+        "--strictPort"
+      ],
+      "port": 5232
+    },
+    {
+      "name": "liveforsound-articles-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/safesiri/Desktop/Liveforsound",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "4232",
+        "--strictPort"
+      ],
+      "port": 4232
+    },
+    {
+      "name": "liveforsound-admin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/safesiri/Desktop/Liveforsound",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5234",
+        "--strictPort"
+      ],
+      "port": 5234
+    },
+    {
+      "name": "liveforsound-shop",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/safesiri/Desktop/Liveforsound",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5233",
+        "--strictPort"
+      ],
+      "port": 5233
+    },
+    {
+      "name": "liveforsound-lan",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/safesiri/Desktop/Liveforsound",
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "5236",
+        "--strictPort"
+      ],
+      "port": 5236
     }
   ]
 }
